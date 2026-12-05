@@ -1,0 +1,30 @@
+
+@startuml
+title Оюутны дадлагын явц харах
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+par Их сургуулийн дадлага удирдагч оюутнуудыг харах
+    InternshipSupervisor -> IM : getActiveStudents(supervisorId)
+    IM --> InternshipSupervisor : List<Student>
+
+    InternshipSupervisor -> IM : getInternshipProgress(internshipId)
+    IM --> InternshipSupervisor : internshipProgress
+else Байгууллагын удирдагч оюутнуудыг харах
+    CompanySupervisor -> IM : getActiveStudents(supervisorId)
+    IM --> CompanySupervisor : List<Student>
+
+    CompanySupervisor -> IM : getInternshipProgress(internshipId)
+    IM --> CompanySupervisor : internshipProgress
+end
+
+@enduml

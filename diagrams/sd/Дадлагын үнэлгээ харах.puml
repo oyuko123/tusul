@@ -1,0 +1,19 @@
+
+@startuml
+title Дадлагын үнэлгээ харах
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+Student -> EM : getStudentEvaluations(studentId)
+EM --> Student : List<Evaluation>
+
+@enduml

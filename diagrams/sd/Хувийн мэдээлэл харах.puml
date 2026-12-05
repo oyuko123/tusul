@@ -1,0 +1,32 @@
+
+@startuml
+title Хувийн мэдээлэл харах 
+
+actor "Хэрэглэгч" as User
+participant "profile:ProfileManagement" as Profile
+participant "user:User" as UserEntity
+
+User -> Profile : getProfile(userId)
+
+activate Profile
+
+Profile -> UserEntity : getFullName()
+activate UserEntity
+UserEntity --> Profile : fullName
+deactivate UserEntity
+
+Profile -> UserEntity : getEmail()
+activate UserEntity
+UserEntity --> Profile : email
+deactivate UserEntity
+
+Profile -> UserEntity : getPhone()
+activate UserEntity
+UserEntity --> Profile : phone
+deactivate UserEntity
+
+Profile --> User : User
+
+deactivate Profile
+
+@enduml

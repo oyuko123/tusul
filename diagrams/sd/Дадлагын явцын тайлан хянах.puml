@@ -1,0 +1,34 @@
+
+@startuml
+title Дадлагын явцын тайлан хянах
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+alt Тайлан шаардлага хангасан
+    par Их сургуулийн дадлага удирдагч хянах
+        InternshipSupervisor -> PRM : getReportsForReview(supervisorId)
+        PRM --> InternshipSupervisor : List<ProgressReport>
+
+        InternshipSupervisor -> PRM : reviewReport(reportId, supervisorId)
+        PRM --> InternshipSupervisor : reviewResult
+    else Байгууллагын удирдагч хянах
+        CompanySupervisor -> PRM : getReportsForReview(supervisorId)
+        PRM --> CompanySupervisor : List<ProgressReport>
+
+        CompanySupervisor -> PRM : reviewReport(reportId, supervisorId)
+        PRM --> CompanySupervisor : reviewResult
+    end
+else Тайлан шаардлага хангаагүй
+    PRM --> Student : validationFailed
+end
+
+@enduml

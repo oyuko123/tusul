@@ -1,0 +1,32 @@
+
+@startuml
+title Дадлагын хүсэлт хянах, шийдвэр гаргах
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+CompanySupervisor -> IRM : reviewRequest(requestId, supervisorId)
+IRM --> CompanySupervisor : requestDetails
+
+CompanySupervisor -> IRM : decideRequest(requestId, decision, note)
+
+alt Хүсэлт батлагдсан
+    IRM -> IM : createInternship(requestId)
+    IM --> IRM : Internship
+
+    IRM ->> NS : sendNotification(studentId, message)
+    NS -->> IRM : notificationSent
+else Хүсэлт татгалзсан
+    IRM ->> NS : sendNotification(studentId, message)
+    NS -->> IRM : notificationSent
+end
+
+@enduml

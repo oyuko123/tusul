@@ -1,0 +1,33 @@
+
+@startuml
+title Дадлагын томилолтын албан бичиг
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+InternshipSupervisor -> AM : getApprovedRequests(supervisorId)
+AM --> InternshipSupervisor : List<InternshipRequest>
+
+InternshipSupervisor -> AM : uploadAppointmentLetter(requestId, supervisorId, filePath)
+AM --> InternshipSupervisor : AppointmentLetter
+
+AM -> AM : validateAppointmentLetter(letter)
+AM --> InternshipSupervisor : validationResult
+
+alt Албан бичиг шаардлага хангасан
+    InternshipSupervisor -> AM : sendAppointmentLetter(letterId)
+    AM -> AM : receiveAppointmentLetter(letterId, supervisorId)
+    AM --> InternshipSupervisor : received
+else Албан бичиг шаардлага хангаагүй
+    AM --> InternshipSupervisor : validationFailed
+end
+
+@enduml

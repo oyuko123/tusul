@@ -1,0 +1,40 @@
+
+@startuml
+title Дадлагын үнэлгээ өгөх
+
+actor "Оюутан" as Student
+actor "Дадлага удирдагч" as InternshipSupervisor
+actor "Байгууллагын\nдадлага удирдагч" as CompanySupervisor
+
+participant "InternshipRequestManagement" as IRM
+participant "InternshipManagement" as IM
+participant "AppointmentManagement" as AM
+participant "ProgressReportManagement" as PRM
+participant "EvaluationManagement" as EM
+participant "NotificationService" as NS
+
+par Их сургуулийн дадлага удирдагч үнэлгээ өгөх
+    InternshipSupervisor -> EM : submitEvaluation(internshipId, supervisorId, evaluation)
+    EM -> EM : validateEvaluation(evaluation)
+    EM --> InternshipSupervisor : validationResult
+
+    alt Үнэлгээ шаардлага хангасан
+        EM ->> NS : sendNotification(studentId, message)
+        NS -->> EM : notificationSent
+    else Үнэлгээ шаардлага хангаагүй
+        EM --> InternshipSupervisor : validationFailed
+    end
+else Байгууллагын удирдагч үнэлгээ өгөх
+    CompanySupervisor -> EM : submitEvaluation(internshipId, supervisorId, evaluation)
+    EM -> EM : validateEvaluation(evaluation)
+    EM --> CompanySupervisor : validationResult
+
+    alt Үнэлгээ шаардлага хангасан
+        EM ->> NS : sendNotification(studentId, message)
+        NS -->> EM : notificationSent
+    else Үнэлгээ шаардлага хангаагүй
+        EM --> CompanySupervisor : validationFailed
+    end
+end
+
+@enduml

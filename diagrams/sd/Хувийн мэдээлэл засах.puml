@@ -1,0 +1,40 @@
+
+@startuml
+title Хувийн мэдээлэл засах үйл явцын дарааллын диаграмм
+
+actor "Хэрэглэгч" as User
+participant "profile:ProfileManagement" as Profile
+participant "user:User" as UserEntity
+
+User -> Profile : updateProfile(userId, updatedUser)
+
+activate Profile
+
+Profile -> Profile : validateProfile(updatedUser)
+Profile --> Profile : validationResult
+
+alt validationResult == true
+    Profile -> UserEntity : setFullName(name)
+    activate UserEntity
+    UserEntity -->> Profile : setFullNameResult
+    deactivate UserEntity
+
+    Profile -> UserEntity : setEmail(email)
+    activate UserEntity
+    UserEntity -->> Profile : setEmailResult
+    deactivate UserEntity
+
+    Profile -> UserEntity : setPhone(phone)
+    activate UserEntity
+    UserEntity -->> Profile : setPhoneResult
+    deactivate UserEntity
+
+    Profile --> User : true
+
+else validationResult == false
+    Profile --> User : false
+end
+
+deactivate Profile
+
+@enduml
